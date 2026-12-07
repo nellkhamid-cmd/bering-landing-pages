@@ -392,7 +392,11 @@ h2 { font-size: var(--section-title); overflow-wrap: break-word; }
 .tour-consent input { width: 1rem; height: 1rem; margin: .12rem 0 0; accent-color: #e9c3a9; }
 .tour-consent .text-button:hover { color: #f0dcc4; }
 .tour-form .button { justify-self: start; }
-.final .tour-result { max-width: none; margin-top: 0; padding: .55rem .75rem; border-left: 2px solid #e9c3a9; color: var(--white); font-size: .86rem; }
+.tour-confirmation { width: 33rem; border-radius: 1.35rem; text-align: center; }
+.tour-confirmation .dialog-content { padding: clamp(1.4rem, 5vw, 2.5rem); }
+.tour-confirmation h2 { padding: 0; font-size: clamp(2rem, 5vw, 2.75rem); text-wrap: balance; }
+.tour-confirmation p { margin-top: 1rem; text-wrap: pretty; }
+.tour-confirmation .button { min-width: 10rem; }
 .final-visual { min-width: 0; overflow: hidden; }
 .final-visual img { width: 100%; height: clamp(13rem, 46vw, 27rem); object-fit: cover; object-position: center 57%; }
 

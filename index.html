@@ -301,7 +301,6 @@
               </div>
             </div>
             <button type="submit" class="button button--paper button--route">Записаться на экскурсию</button>
-            <p class="tour-result" role="status" hidden>Наш менеджер уже <strong>в ближайшее время с вами свяжется</strong>, подробно расскажет о достоинствах жилого комплекса и ответит на все ваши вопросы.</p>
           </form>
         </div>
       </div>
@@ -334,6 +333,14 @@
   <div class="sticky-cta" aria-hidden="true" inert>
     <a class="button button--primary" href="https://mrqz.me/6b0ed04389a630000f7bf299" data-quiz="sticky" aria-haspopup="dialog">Подобрать квартиру</a>
   </div>
+
+  <dialog class="dialog tour-confirmation" id="tour-result" aria-labelledby="tour-result-title" aria-describedby="tour-result-copy">
+    <div class="dialog-content">
+      <h2 id="tour-result-title">Заявка отправлена</h2>
+      <p id="tour-result-copy">Наш менеджер уже <strong>в ближайшее время с вами свяжется</strong>, подробно расскажет о достоинствах жилого комплекса и ответит на все ваши вопросы.</p>
+      <form method="dialog"><button class="button button--primary" autofocus>Закрыть</button></form>
+    </div>
+  </dialog>
 
   <dialog class="dialog quiz-dialog" id="quiz-dialog" aria-label="Подбор квартиры в Беринге">
     <div class="quiz-toolbar">

@@ -193,7 +193,7 @@ reducedMotion.addEventListener("change", () => {
 const tourForm = document.querySelector("#tour-form");
 const tourName = tourForm.elements.namedItem("name");
 const tourPhone = tourForm.elements.namedItem("phone");
-const tourResult = tourForm.querySelector(".tour-result");
+const tourResult = document.querySelector("#tour-result");
 
 tourName.addEventListener("input", () => {
   tourName.setCustomValidity(tourName.value && !tourName.value.trim() ? "Введите имя." : "");
@@ -229,17 +229,14 @@ function trackTourFields() {
 // tourForm.dispatchEvent(new Event("tour:success"));
 tourForm.addEventListener("tour:success", () => reachGoalOnce("tour_sent"));
 tourForm.addEventListener("change", trackTourFields);
-tourForm.addEventListener("input", () => {
-  trackTourFields();
-  tourResult.hidden = true;
-});
+tourForm.addEventListener("input", trackTourFields);
 tourForm.addEventListener("submit", (event) => {
   event.preventDefault();
   formatTourPhone();
   trackTourFields();
   if (!tourForm.reportValidity()) return;
-  tourResult.hidden = false;
-  tourResult.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "instant" : "smooth" });
+  // Демо до подключения обработчика заявок. Не вызываем tour:success.
+  tourResult.showModal();
 });
 
 const hero = document.querySelector(".hero");
