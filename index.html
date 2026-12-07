@@ -15,10 +15,13 @@
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Квартал «Беринг», в начало страницы">
-        <img src="assets/img/bering-signature.webp" width="389" height="100" alt="Беринг">
-      </a>
-      <a class="button button--outline header-cta" href="https://mrqz.me/6b0ed04389a630000f7bf299" data-quiz="header" aria-haspopup="dialog">Подобрать квартиру</a>
+      <div class="header-brands">
+        <a class="brand" href="#top" aria-label="Квартал «Беринг», в начало страницы">
+          <img src="assets/img/bering-signature.webp" width="389" height="100" alt="Беринг">
+        </a>
+        <img class="developer-logo" src="assets/img/novy-mir.svg" width="444" height="110" alt="Новый мир">
+      </div>
+      <a class="button header-cta" href="https://mrqz.me/6b0ed04389a630000f7bf299" data-quiz="header" aria-haspopup="dialog">Подобрать квартиру</a>
     </div>
   </header>
 
@@ -67,10 +70,10 @@
       <div class="advantage-stack container">
         <article class="advantage-card" style="--stack-index: 0">
           <div class="advantage-surface">
-            <img src="assets/img/district-overview.webp" width="1470" height="827" alt="Вид с высоты на квартал «Беринг» и берег Оби" loading="lazy" decoding="async">
+            <img src="assets/img/district-overview.webp" width="1440" height="810" alt="Вид с Оби на квартал «Беринг»" loading="lazy" decoding="async">
             <div class="advantage-copy">
               <h2 id="district-title"><span class="card-brand">Беринг</span>Открывайте новые горизонты жизни</h2>
-              <p>Квартал на первой линии Оби в Новосибирске.</p>
+              <p>Квартал на первой линии Оби вблизи центра Новосибирска.</p>
             </div>
           </div>
         </article>
@@ -86,6 +89,15 @@
         </article>
         <article class="advantage-card" style="--stack-index: 2">
           <div class="advantage-surface">
+            <img src="assets/img/architecture.webp" width="1280" height="720" alt="Плавные линии фасадов и кирпичная облицовка первых этажей «Беринга»" loading="lazy" decoding="async">
+            <div class="advantage-copy">
+              <h3>Архитектура в&nbsp;стиле «софт-тек»</h3>
+              <p>Плавные линии фасада повторяют изгибы водной глади Оби, а светлые тона напоминают расправленный ветром парус. Современная архитектура комплекса сочетает европейские технологии штукатурного утеплённого фасада с кирпичной облицовкой первых этажей.</p>
+            </div>
+          </div>
+        </article>
+        <article class="advantage-card" style="--stack-index: 3">
+          <div class="advantage-surface">
             <img src="assets/img/benefit-river-view.webp" width="1180" height="664" alt="Вид на Обь из квартала" loading="lazy" decoding="async">
             <div class="advantage-copy">
               <h3>Ваш личный горизонт на берегу Оби</h3>
@@ -93,7 +105,7 @@
             </div>
           </div>
         </article>
-        <article class="advantage-card" style="--stack-index: 3">
+        <article class="advantage-card" style="--stack-index: 4">
           <div class="advantage-surface">
             <img src="assets/img/embankment.webp" width="1350" height="759" alt="Прогулочная зона у реки" loading="lazy" decoding="async">
             <div class="advantage-copy">
@@ -102,7 +114,7 @@
             </div>
           </div>
         </article>
-        <article class="advantage-card" style="--stack-index: 4">
+        <article class="advantage-card" style="--stack-index: 5">
           <div class="advantage-surface">
             <img src="assets/img/benefit-finish.webp" width="1180" height="841" alt="Комната с предчистовой отделкой" loading="lazy" decoding="async">
             <div class="advantage-copy">
@@ -126,12 +138,50 @@
       </div>
     </section>
 
+    <section class="section purchase" id="purchase" aria-labelledby="purchase-title">
+      <div class="container purchase-inner">
+        <div class="purchase-head" data-reveal>
+          <h2 id="purchase-title">Способы покупки</h2>
+          <p>Подберём условия под ваш бюджет и первоначальный взнос.</p>
+        </div>
+        <ul class="purchase-list" data-reveal>
+          <li class="purchase-card purchase-card--featured purchase-card--family">
+            <strong>Семейная ипотека</strong>
+            <span class="purchase-rate">от 1,5%</span>
+          </li>
+          <li class="purchase-card purchase-card--featured">
+            <strong>Рассрочка <span>0%</span></strong>
+            <p>Разделите стоимость квартиры на платежи.</p>
+          </li>
+          <li class="purchase-card purchase-card--featured">
+            <strong>Первоначальный взнос 5% для всех</strong>
+          </li>
+          <li class="purchase-card purchase-card--tranche">
+            <strong>Траншевая ипотека</strong>
+            <p>С минимальными платежами до 2028 года</p>
+          </li>
+          <li class="purchase-card purchase-card--mortgage">
+            <strong>Базовая ипотека</strong>
+            <span class="purchase-rate">12,9%</span>
+          </li>
+          <li class="purchase-card">
+            <strong>Трейд-ин с проживанием</strong>
+            <p>Обменяйте квартиру и оставайтесь в ней до переезда.</p>
+          </li>
+        </ul>
+        <div class="purchase-actions">
+          <a class="button button--paper button--route" href="https://mrqz.me/6b0ed04389a630000f7bf299" data-quiz="purchase" aria-haspopup="dialog">Подобрать условия покупки</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section plans" id="plans" aria-labelledby="plans-title">
       <div class="container plans-layout">
         <div class="plans-copy" data-reveal>
           <p class="section-label">Квартиры</p>
           <h2 id="plans-title">Планировочные решения и отделка</h2>
-          <p>От однокомнатной квартиры площадью 27,96 м² до трёхкомнатной площадью 74,74 м². Выберите комнатность, чтобы рассмотреть расположение окон, кухни и жилых комнат.</p>
+          <p>От однокомнатной квартиры площадью 27,96 м² до трёхкомнатной площадью 74,74 м².</p>
+          <p>Выберите комнатность, чтобы рассмотреть расположение окон, кухни и жилых комнат.</p>
           <div class="finish-info">
             <h3>Предчистовая отделка</h3>
             <p>После получения ключей можно переходить к чистовому ремонту и выбрать материалы под свой интерьер.</p>
@@ -171,7 +221,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <h2 id="location-title">Центральная локация Новосибирска</h2>
-          <p>«Беринг» объединяет преимущества центральной локации и особенную атмосферу жизни у воды. Всего 10 минут пешком до метро и вокзала, а рядом — Обь и пространство для прогулок.</p>
+          <p>«Беринг» объединяет преимущества центральной локации и особенную атмосферу жизни у&nbsp;воды. <span>Всего 10 минут пешком до метро и вокзала, а рядом — Обь и пространство для прогулок.</span></p>
         </div>
         <div class="location-grid" data-reveal>
           <div class="district-map" role="group" aria-label="Расположение квартала «Беринг» и ориентиров">
@@ -216,47 +266,10 @@
     </section>
 
 
-    <section class="section purchase" id="purchase" aria-labelledby="purchase-title">
-      <div class="container purchase-inner">
-        <div class="purchase-head" data-reveal>
-          <h2 id="purchase-title">Способы покупки</h2>
-          <p>Подберём условия под ваш бюджет и первоначальный взнос.</p>
-        </div>
-        <ul class="purchase-list" data-reveal>
-          <li class="purchase-card purchase-card--featured purchase-card--family">
-            <strong>Семейная ипотека</strong>
-            <span class="purchase-rate">от 1,5%</span>
-          </li>
-          <li class="purchase-card purchase-card--featured">
-            <strong>Рассрочка <span>0%</span></strong>
-            <p>Разделите стоимость квартиры на платежи.</p>
-          </li>
-          <li class="purchase-card purchase-card--featured">
-            <strong>Первоначальный взнос 5% для всех</strong>
-          </li>
-          <li class="purchase-card purchase-card--tranche">
-            <strong>Траншевая ипотека</strong>
-            <p>С минимальными платежами до 2028 года</p>
-          </li>
-          <li class="purchase-card purchase-card--mortgage">
-            <strong>Базовая ипотека</strong>
-            <span class="purchase-rate">12,9%</span>
-          </li>
-          <li class="purchase-card">
-            <strong>Трейд-ин с проживанием</strong>
-            <p>Обменяйте квартиру и оставайтесь в ней до переезда.</p>
-          </li>
-        </ul>
-        <div class="purchase-actions">
-          <a class="button button--paper button--route" href="https://mrqz.me/6b0ed04389a630000f7bf299" data-quiz="purchase" aria-haspopup="dialog">Подобрать условия покупки</a>
-        </div>
-      </div>
-    </section>
-
     <section class="final" aria-labelledby="final-title">
       <div class="final-inner">
         <figure class="final-visual" data-reveal>
-          <img src="assets/img/final-river.webp" width="1450" height="816" loading="lazy" decoding="async" alt="Квартал «Беринг» вечером">
+          <img src="assets/img/final-river.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Квартал «Беринг» вечером">
         </figure>
         <div class="final-copy" data-reveal>
           <h2 id="final-title">Откройте свой новый горизонт</h2>
@@ -305,6 +318,7 @@
           <a href="assets/docs/house-3-declaration.pdf" target="_blank" rel="noopener">Декларация дома 3</a>
           <button type="button" class="text-button" data-info="privacy">Политика конфиденциальности</button>
         </div>
+        <p class="footer-credit">Дизайн и реклама — <a href="https://sodaa.ru/?utm_source=noviy-mir-bering" target="_blank" rel="noopener">СОДА</a></p>
       </div>
     </div>
   </footer>
@@ -315,17 +329,53 @@
 
   <dialog class="dialog quiz-dialog" id="quiz-dialog" aria-label="Подбор квартиры в Беринге">
     <div class="quiz-toolbar">
-      <a href="https://mrqz.me/6b0ed04389a630000f7bf299" target="_blank" rel="noopener">Открыть в новой вкладке</a>
       <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
     </div>
     <iframe title="Marquiz — подбор квартиры в Беринге"></iframe>
   </dialog>
 
   <dialog class="dialog info-dialog" id="info-dialog" aria-labelledby="info-title">
-    <div class="dialog-content">
-      <h2 id="info-title"></h2>
-      <p id="info-description" hidden></p>
-      <button type="button" class="button button--outline" data-close>Закрыть</button>
+    <div class="policy-bar">
+      <button type="button" class="text-button" data-close autofocus>Закрыть</button>
+    </div>
+    <div class="dialog-content policy-content">
+      <h2 id="info-title">Политика конфиденциальности персональных данных</h2>
+      <p>Эта политика распространяется на сведения, которые сайт ЖК «Беринг» <a href="https://noviy-mir-bering.ru/">https://noviy-mir-bering.ru</a> и его поддомены получают при посещении страниц, подборе квартиры и записи на экскурсию.</p>
+
+      <h3>1. Основные понятия</h3>
+      <p>Пользователь — посетитель сайта. Администрация — лица, которым поручены управление сайтом и организация обработки данных посетителей.</p>
+      <p>Персональные данные — сведения, по которым можно прямо или косвенно определить человека. Обработка включает сбор, запись, хранение, уточнение, использование, передачу, обезличивание, блокирование и удаление таких сведений. Конфиденциальность означает обязанность защищать их от раскрытия без законного основания.</p>
+      <p>IP-адрес — сетевой адрес устройства. Файлы cookie — небольшие записи, которые браузер сохраняет и передаёт при обращении к сайту.</p>
+
+      <h3>2. Область действия политики</h3>
+      <p>Политика описывает работу с данными на noviy-mir-bering.ru. На сторонних сайтах, доступных по ссылкам, действуют их собственные правила. Перед отправкой сведений пользователь может ознакомиться с условиями обработки и отказаться от заполнения формы.</p>
+
+      <h3>3. Какие сведения обрабатываются</h3>
+      <p>При записи на экскурсию пользователь указывает имя и телефон. При подборе квартиры через Marquiz он также сообщает, какая квартира его интересует, как он планирует её оплатить и когда предполагает совершить покупку.</p>
+      <p>При посещении страниц могут автоматически передаваться IP-адрес, данные cookie, сведения о браузере и операционной системе, время визита и адрес страницы перехода. Отключение cookie в браузере может повлиять на работу отдельных функций.</p>
+      <p>Для оценки работы сайта используется Яндекс Метрика. Код целей передаёт события прохождения вопросов, заполнения контактных полей и отправки заявок. Имя, телефон и выбранные ответы в параметры этих целей не включаются.</p>
+
+      <h3>4. Для чего нужны данные</h3>
+      <p>Администрация использует сведения, чтобы подобрать квартиры и условия покупки, ответить на вопросы, связаться с пользователем и согласовать экскурсию. Рекламные сообщения о проекте, ценах и специальных предложениях направляются при наличии согласия на рекламу.</p>
+      <p>Технические данные помогают выявлять ошибки, защищать сайт от злоупотреблений и оценивать, насколько удобно посетителям пользоваться формами.</p>
+
+      <h3>5. Порядок и сроки обработки</h3>
+      <p>Данные могут обрабатываться вручную и с помощью информационных систем. Основанием служит согласие пользователя или другое предусмотренное законом основание. Сведения хранятся до достижения цели обработки, если иной срок не установлен законом или договором. Когда основания для дальнейшей обработки прекращаются, данные удаляются или обезличиваются в предусмотренном законом порядке.</p>
+      <p>Для работы квиза и веб-аналитики используются сервисы Marquiz и Яндекс Метрика. Передача сведений государственным органам возможна в случаях и порядке, установленных законодательством России.</p>
+      <p>Администрация применяет организационные и технические меры защиты от утраты, изменения и неправомерного доступа к данным. При выявлении нарушения она принимает меры для устранения его последствий.</p>
+
+      <h3>6. Права пользователя и обязанности администрации</h3>
+      <p>Пользователь решает, какие сведения предоставить. Он вправе запросить информацию об их обработке, отозвать согласие, потребовать исправления неточных сведений, блокирования или уничтожения данных, которые получены незаконно либо больше не нужны для заявленной цели.</p>
+      <p>Администрация обязана рассмотреть обращение, обеспечить конфиденциальность данных и ограничить их использование заявленными целями. На время проверки спорных сведений их обработка блокируется в случаях, предусмотренных законом.</p>
+
+      <h3>7. Ответственность сторон</h3>
+      <p>Администрация отвечает за неправомерную обработку и разглашение сведений в соответствии с законодательством России. Пользователь отвечает за достоверность предоставленной информации и соблюдение прав других лиц при её передаче.</p>
+
+      <h3>8. Разрешение споров</h3>
+      <p>Пользователь может направить администрации письменную или электронную претензию. Ответ направляется в течение 30 календарных дней с момента получения претензии, если законом не установлен иной срок. При отсутствии соглашения стороны могут обратиться в суд в порядке, установленном законодательством России.</p>
+
+      <h3>9. Изменение политики</h3>
+      <p>Администрация может обновлять политику. Новая редакция действует с даты публикации на <a href="https://noviy-mir-bering.ru/">noviy-mir-bering.ru</a>, если в ней не указана другая дата вступления в силу.</p>
     </div>
   </dialog>
 

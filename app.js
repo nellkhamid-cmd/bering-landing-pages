@@ -2,24 +2,40 @@ const mobile = matchMedia("(max-width: 749px)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const infoDialog = document.querySelector("#info-dialog");
-const infoTitle = document.querySelector("#info-title");
-const infoDescription = document.querySelector("#info-description");
 const storyDialog = document.querySelector("#story-dialog");
 document.querySelector(".story-more").addEventListener("click", () => storyDialog.showModal());
-const information = {
-  privacy: ["Политика конфиденциальности", "Для этого лендинга документ будет размещён перед запуском."],
-};
-
-function showInformation(key) {
-  const [title, description] = information[key];
-  infoTitle.textContent = title;
-  infoDescription.textContent = description || "";
-  infoDescription.hidden = !description;
-  infoDialog.showModal();
+// При деплое подключите стандартный счётчик Метрики. Если счётчиков
+// несколько, укажите нужный в window.BERING_METRIKA_ID при инициализации.
+const pendingGoals = new Set();
+const recordedGoals = new Set();
+function flushGoals() {
+  if (!pendingGoals.size || typeof window.ym !== "function") return;
+  const counters = window.Ya?.Metrika2?.counters?.() ?? window.Ya?.Metrika?.counters?.() ?? [];
+  const id = window.BERING_METRIKA_ID || (counters.length === 1 && counters[0].id);
+  if (!id) return;
+  for (const goal of pendingGoals) {
+    window.ym(id, "reachGoal", goal);
+    pendingGoals.delete(goal);
+  }
 }
+function reachGoalOnce(goal) {
+  if (recordedGoals.has(goal)) return;
+  recordedGoals.add(goal);
+  pendingGoals.add(goal);
+  flushGoals();
+}
+window.addEventListener("load", flushGoals);
+document.addEventListener("yacounterinited", flushGoals);
+window.addEventListener("pagehide", flushGoals);
 
 const quizDialog = document.querySelector("#quiz-dialog");
 const quizFrame = quizDialog.querySelector("iframe");
+const quizGoals = new Set(["marquiz_step1", "marquiz_step2", "marquiz_step3", "marquiz_filled", "marquiz_sent"]);
+window.addEventListener("message", (event) => {
+  if (event.origin !== "https://mrqz.me" || event.source !== quizFrame.contentWindow) return;
+  const data = event.data;
+  if (data?.type === "bering:marquiz" && quizGoals.has(data.goal)) reachGoalOnce(data.goal);
+});
 document.querySelectorAll("a[data-quiz]").forEach((link) => {
   link.addEventListener("click", (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !quizDialog.showModal) return;
@@ -28,8 +44,11 @@ document.querySelectorAll("a[data-quiz]").forEach((link) => {
     quizDialog.showModal();
   });
 });
-document.querySelectorAll("[data-info]").forEach((button) => {
-  button.addEventListener("click", () => showInformation(button.dataset.info));
+document.querySelectorAll('[data-info="privacy"]').forEach((button) => {
+  button.addEventListener("click", () => {
+    infoDialog.showModal();
+    infoDialog.scrollTop = 0;
+  });
 });
 
 const planTabs = document.querySelector(".plan-tabs");
@@ -201,12 +220,23 @@ function formatTourPhone() {
 }
 
 tourPhone.addEventListener("input", formatTourPhone);
+function trackTourFields() {
+  if (tourName.value.trim() && /^7[0-9]{10}$/.test(tourPhone.value.replace(/\D/g, ""))) {
+    reachGoalOnce("tour_filled");
+  }
+}
+// Вызвать только после подтверждения приёма заявки сервером:
+// tourForm.dispatchEvent(new Event("tour:success"));
+tourForm.addEventListener("tour:success", () => reachGoalOnce("tour_sent"));
+tourForm.addEventListener("change", trackTourFields);
 tourForm.addEventListener("input", () => {
+  trackTourFields();
   tourResult.hidden = true;
 });
 tourForm.addEventListener("submit", (event) => {
   event.preventDefault();
   formatTourPhone();
+  trackTourFields();
   if (!tourForm.reportValidity()) return;
   tourResult.hidden = false;
   tourResult.textContent = "Данные заполнены. Отправка заявки будет доступна после подключения формы.";
@@ -227,7 +257,6 @@ function drawLandingRoute() {
   const quiz = topOf("#selection");
   const plans = topOf("#plans");
   const location = topOf("#location");
-  const purchase = topOf("#purchase");
   const final = topOf(".final");
   const stack = main.querySelector(".advantage-stack");
   const margin = stack.getBoundingClientRect().left - bounds.left;
@@ -260,11 +289,8 @@ function drawLandingRoute() {
     `S ${planGap} ${plans + turn * .32}, ${planGap} ${plans + turn * 1.5}`,
     `C ${planGap} ${plans + (location - plans) * .42}, ${planGap - margin * .25} ${location - turn * 2}, ${planGap} ${location - turn * 1.3}`,
     `C ${planGap} ${location - turn * .18}, ${left} ${location - turn * .48}, ${left} ${location + turn}`,
-    `C ${margin * .12} ${location + (purchase - location) * .3}, ${left} ${purchase - turn * 1.9}, ${left} ${purchase - turn * 1.2}`,
-    `C ${left} ${purchase + turn * .08}, ${width * .31} ${purchase + turn * .4}, ${width * .58} ${purchase - turn * .1}`,
-    `S ${right} ${purchase - turn * .3}, ${right} ${purchase + turn * 1.2}`,
-    `C ${right} ${purchase + (final - purchase) * .45}, ${right} ${final - turn * 1.7}, ${right} ${final - turn * 1.1}`,
-    `C ${right} ${final - turn * .15}, ${width * .55} ${final - turn * .2}, ${width * .4} ${final + turn * .22}`,
+    `C ${margin * .12} ${location + (final - location) * .45}, ${left} ${final - turn * 1.7}, ${left} ${final - turn * 1.1}`,
+    `C ${left} ${final - turn * .15}, ${width * .25} ${final - turn * .2}, ${width * .4} ${final + turn * .22}`,
     `C ${width * .20} ${final + turn * .70}, ${Math.max(left, endX - width * .15)} ${endY - turn}, ${endX} ${endY}`,
   ];
   journeyLine.setAttribute("d", curves.join(" "));
