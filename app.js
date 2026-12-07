@@ -239,7 +239,7 @@ tourForm.addEventListener("submit", (event) => {
   trackTourFields();
   if (!tourForm.reportValidity()) return;
   tourResult.hidden = false;
-  tourResult.textContent = "Данные заполнены. Отправка заявки будет доступна после подключения формы.";
+  tourResult.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "instant" : "smooth" });
 });
 
 const hero = document.querySelector(".hero");
