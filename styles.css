@@ -379,6 +379,14 @@ h2 { font-size: var(--section-title); overflow-wrap: break-word; }
 .tour-fields label { display: grid; gap: .3rem; font-size: .86rem; font-weight: 600; }
 .tour-fields input { width: 100%; min-height: 3rem; padding: .55rem .78rem; border: 1px solid #aab7b9; border-radius: .6rem; background: var(--white); color: var(--ink); font: 400 1rem/1.25 var(--text); }
 .tour-fields input::placeholder { color: #52636a; }
+.tour-messenger { min-width: 0; border: 0; margin: 0; padding: 0; }
+.tour-messenger legend { padding: 0; margin-bottom: .3rem; font-size: .86rem; font-weight: 600; }
+.messenger-options { display: grid; grid-template-columns: 1.15fr .85fr 1.2fr; gap: clamp(.3rem, 1.5vw, .75rem); }
+.messenger-options label { display: flex; justify-content: center; align-items: center; gap: .35rem; min-height: 2.75rem; border: 1px solid var(--water); border-radius: .6rem; cursor: pointer; font-size: clamp(.75rem, 3.4vw, .9rem); font-weight: 600; }
+.messenger-options input { margin: 0; accent-color: var(--ink); }
+.messenger-options label:has(:checked) { color: var(--ink); background: var(--paper); border-color: var(--paper); }
+.messenger-options label:has(:focus-visible) { outline: 2px solid var(--water); outline-offset: 2px; }
+@media (min-width: 520px) { .messenger-options { grid-template-columns: repeat(3, 1fr); } }
 .tour-consents { display: grid; gap: .45rem; }
 .tour-consent { display: grid; grid-template-columns: 1.1rem minmax(0,1fr); align-items: start; gap: .6rem; color: #f0ede5; font-size: .82rem; line-height: 1.45; }
 .tour-consent input { width: 1rem; height: 1rem; margin: .12rem 0 0; accent-color: #e9c3a9; }
